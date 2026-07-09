@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ramp-up Control Tower</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="hero">
+    <div>
+      <p class="eyebrow">Task force dashboard</p>
+      <h1>Ramp-up Control Tower</h1>
+      <p class="subtitle">One local dashboard for readiness gates, risks, actions and decisions.</p>
+    </div>
+    <div class="hero-actions">
+      <button id="exportAllBtn" class="secondary">Export all CSV</button>
+      <button id="resetBtn" class="danger">Reset demo data</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="summary-grid" id="summaryCards" aria-label="Dashboard summary cards"></section>
+
+    <nav class="tabs" aria-label="Dashboard sections">
+      <button class="tab active" data-tab="projects">Projects & Parts</button>
+      <button class="tab" data-tab="gates">Readiness Gates</button>
+      <button class="tab" data-tab="risks">Risk Register</button>
+      <button class="tab" data-tab="actions">Action Tracker</button>
+      <button class="tab" data-tab="decisions">Decision Log</button>
+    </nav>
+
+    <section class="panel active" id="projects">
+      <div class="panel-header"><div><h2>Project / Part overview</h2><p>Track ramp-up scope, status, milestone and management comments.</p></div><button data-open-form="projectForm">Add project</button></div>
+      <form id="projectForm" class="entry-form hidden"></form>
+      <div class="table-wrap"><table id="projectsTable"></table></div>
+    </section>
+
+    <section class="panel" id="gates">
+      <div class="panel-header"><div><h2>Readiness gates</h2><p>Review gate maturity by project or part.</p></div><button id="exportGatesBtn" class="secondary">Export gates CSV</button></div>
+      <div id="gateCards" class="gate-grid"></div>
+    </section>
+
+    <section class="panel" id="risks">
+      <div class="panel-header"><div><h2>Risk register</h2><p>Prioritize escalations by probability, impact and score.</p></div><button data-open-form="riskForm">Add risk</button></div>
+      <form id="riskForm" class="entry-form hidden"></form>
+      <div class="table-wrap"><table id="risksTable"></table></div>
+    </section>
+
+    <section class="panel" id="actions">
+      <div class="panel-header"><div><h2>Action tracker</h2><p>Manage owners, due dates and overdue topics.</p></div><button data-open-form="actionForm">Add action</button></div>
+      <form id="actionForm" class="entry-form hidden"></form>
+      <div class="table-wrap"><table id="actionsTable"></table></div>
+    </section>
+
+    <section class="panel" id="decisions">
+      <div class="panel-header"><div><h2>Decision log</h2><p>Make required decisions and delay impacts visible.</p></div><button data-open-form="decisionForm">Add decision</button></div>
+      <form id="decisionForm" class="entry-form hidden"></form>
+      <div class="table-wrap"><table id="decisionsTable"></table></div>
+    </section>
+  </main>
+
+  <template id="formActions">
+    <div class="form-actions"><button type="submit">Save</button><button type="button" class="secondary cancel-form">Cancel</button></div>
+  </template>
+  <script src="script.js"></script>
+</body>
+</html>

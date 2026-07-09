@@ -1,0 +1,58 @@
+:root {
+  --bg: #f4f7fb;
+  --panel: #ffffff;
+  --ink: #182235;
+  --muted: #64748b;
+  --line: #dbe3ef;
+  --blue: #1d4ed8;
+  --green: #15803d;
+  --amber: #b7791f;
+  --red: #b91c1c;
+  --shadow: 0 14px 35px rgba(15, 23, 42, .08);
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif; color: var(--ink); background: var(--bg); }
+.hero { display: flex; justify-content: space-between; gap: 24px; align-items: center; padding: 34px 40px; color: white; background: linear-gradient(135deg, #0f172a, #1d4ed8); }
+h1 { margin: 0; font-size: clamp(2rem, 4vw, 3.4rem); letter-spacing: -.04em; }
+h2 { margin: 0 0 4px; }
+.subtitle, .eyebrow { color: #dbeafe; margin: 8px 0 0; }
+.eyebrow { text-transform: uppercase; letter-spacing: .14em; font-size: .75rem; font-weight: 800; }
+.hero-actions, .form-actions, .row-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+main { padding: 28px 40px 48px; }
+.summary-grid { display: grid; grid-template-columns: repeat(6, minmax(140px, 1fr)); gap: 16px; margin-bottom: 22px; }
+.card, .panel, .gate-card { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow); }
+.card { padding: 18px; border-left: 5px solid var(--blue); }
+.card.red { border-left-color: var(--red); } .card.amber { border-left-color: var(--amber); } .card.green { border-left-color: var(--green); }
+.card span { display: block; color: var(--muted); font-size: .82rem; font-weight: 700; text-transform: uppercase; }
+.card strong { display: block; font-size: 2rem; margin-top: 6px; }
+.tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0 16px; }
+.tab, button { border: 0; border-radius: 999px; background: var(--blue); color: white; padding: 10px 16px; font-weight: 800; cursor: pointer; }
+.tab { background: #e2e8f0; color: #334155; }
+.tab.active { background: var(--blue); color: white; }
+button.secondary { background: #e2e8f0; color: #1e293b; }
+button.danger { background: var(--red); }
+.panel { display: none; padding: 20px; }
+.panel.active { display: block; }
+.panel-header { display: flex; justify-content: space-between; gap: 16px; align-items: start; margin-bottom: 16px; }
+.panel-header p { margin: 0; color: var(--muted); }
+.entry-form { display: grid; grid-template-columns: repeat(3, minmax(180px, 1fr)); gap: 12px; padding: 16px; margin-bottom: 16px; background: #f8fafc; border: 1px solid var(--line); border-radius: 16px; }
+.entry-form.hidden { display: none; }
+label { display: grid; gap: 6px; font-weight: 700; color: #334155; }
+input, select, textarea { width: 100%; border: 1px solid #cbd5e1; border-radius: 10px; padding: 10px; font: inherit; background: white; }
+textarea { min-height: 72px; resize: vertical; }
+.form-actions { grid-column: 1 / -1; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; min-width: 900px; }
+th, td { padding: 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+th { background: #f8fafc; color: #475569; font-size: .78rem; text-transform: uppercase; letter-spacing: .04em; }
+.badge { display: inline-flex; border-radius: 999px; padding: 4px 10px; font-weight: 800; font-size: .78rem; background: #e2e8f0; color: #334155; white-space: nowrap; }
+.status-green, .completed { background: #dcfce7; color: var(--green); }
+.status-amber, .in-progress { background: #fef3c7; color: var(--amber); }
+.status-red, .blocked, .overdue, .open { background: #fee2e2; color: var(--red); }
+.not-started, .not-applicable, .closed { background: #e2e8f0; color: #475569; }
+.gate-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+.gate-card { padding: 16px; }
+.gate-row { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.gate-row:last-child { border-bottom: 0; }
+@media (max-width: 1100px) { .summary-grid { grid-template-columns: repeat(3, 1fr); } .entry-form { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 760px) { .hero, .panel-header { flex-direction: column; } main, .hero { padding-left: 18px; padding-right: 18px; } .summary-grid, .entry-form { grid-template-columns: 1fr; } }
