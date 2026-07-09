@@ -20,7 +20,31 @@
   </header>
 
   <main>
+    <section class="control-strip" aria-label="Dashboard filters">
+      <div>
+        <p class="eyebrow dark">Management cockpit</p>
+        <h2>Meeting-ready dashboard</h2>
+      </div>
+      <div class="filters">
+        <label>Project<select id="projectFilter" class="tower-filter"><option>All</option></select></label>
+        <label>Status<select id="statusFilter" class="tower-filter"><option>All</option></select></label>
+        <label>Owner<select id="ownerFilter" class="tower-filter"><option>All</option></select></label>
+        <button id="resetFiltersBtn" class="secondary" type="button">Reset filters</button>
+      </div>
+    </section>
+
     <section class="summary-grid" id="summaryCards" aria-label="Dashboard summary cards"></section>
+
+    <section class="meeting-view" aria-labelledby="meetingViewTitle">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow dark">Meeting View</p>
+          <h2 id="meetingViewTitle">Management attention board</h2>
+        </div>
+        <p>Focused agenda for task force meetings: risks, overdue work, decisions and milestones.</p>
+      </div>
+      <div id="meetingView" class="meeting-grid"></div>
+    </section>
 
     <nav class="tabs" aria-label="Dashboard sections">
       <button class="tab active" data-tab="projects">Projects & Parts</button>

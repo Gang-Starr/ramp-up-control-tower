@@ -56,3 +56,27 @@ th { background: #f8fafc; color: #475569; font-size: .78rem; text-transform: upp
 .gate-row:last-child { border-bottom: 0; }
 @media (max-width: 1100px) { .summary-grid { grid-template-columns: repeat(3, 1fr); } .entry-form { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 760px) { .hero, .panel-header { flex-direction: column; } main, .hero { padding-left: 18px; padding-right: 18px; } .summary-grid, .entry-form { grid-template-columns: 1fr; } }
+.control-strip, .meeting-view { background: var(--panel); border: 1px solid var(--line); border-radius: 22px; box-shadow: var(--shadow); margin-bottom: 22px; padding: 20px; }
+.control-strip { display: flex; justify-content: space-between; gap: 20px; align-items: end; }
+.eyebrow.dark { color: var(--blue); margin-top: 0; }
+.filters { display: grid; grid-template-columns: repeat(3, minmax(150px, 1fr)) auto; gap: 12px; align-items: end; }
+.filters label { min-width: 150px; }
+.section-heading { display: flex; justify-content: space-between; gap: 20px; align-items: end; margin-bottom: 16px; }
+.section-heading p:last-child { color: var(--muted); margin: 0; max-width: 520px; }
+.meeting-grid { display: grid; grid-template-columns: repeat(4, minmax(220px, 1fr)); gap: 16px; }
+.meeting-card { border: 1px solid var(--line); border-top: 5px solid var(--blue); border-radius: 16px; background: #fbfdff; padding: 16px; min-height: 260px; }
+.meeting-card.red-focus { border-top-color: var(--red); background: linear-gradient(180deg, #fff7f7, #ffffff); }
+.meeting-card h3 { margin: 0 0 12px; font-size: 1rem; }
+.meeting-card ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.meeting-card li { display: grid; gap: 4px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.meeting-card li:last-child { border-bottom: 0; padding-bottom: 0; }
+.meeting-card li span { color: #334155; }
+.meeting-card small { color: var(--muted); font-weight: 700; }
+.rag-dot { width: .58rem; height: .58rem; border-radius: 999px; background: currentColor; display: inline-block; margin-right: 6px; box-shadow: 0 0 0 3px rgba(255,255,255,.8); }
+.badge.status-green, .badge.completed { border: 1px solid #86efac; }
+.badge.status-amber, .badge.in-progress { border: 1px solid #fcd34d; }
+.badge.status-red, .badge.blocked, .badge.overdue, .badge.open { border: 1px solid #fca5a5; }
+.overdue-row { background: #fff7f7; }
+.empty-state { color: var(--muted); font-weight: 700; text-align: center; padding: 18px; }
+@media (max-width: 1200px) { .meeting-grid { grid-template-columns: repeat(2, 1fr); } .control-strip { align-items: stretch; flex-direction: column; } }
+@media (max-width: 760px) { .meeting-grid, .filters { grid-template-columns: 1fr; } .section-heading { flex-direction: column; align-items: start; } }
